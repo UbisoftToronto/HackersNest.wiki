@@ -6,13 +6,13 @@ On top of the low level SFLM code a basic GameEngine API and Game implementation
 
 ## Entity
 
-At the core of our API concept lies an ENTITY. Entity is an object that exists in our game, has a position, size and a bunch of other common functionalities. Think of it that way – if it should be dynamically created/removed, it exists/moves in the gameWorld, it can be seen/affected by the user – Most probably it should be an Entity. The opposing side would be Managers/Helpers – structures that most often exit in game as Singletons and are responsible for the “behind scenes” work that our game needs to work (f.i – TextureManager, InputManager, AnimationManager).
+At the core of our API concept lies an _ENTITY_. _Entity_ is an object that exists in our game, has a position, size and a bunch of other common functionalities. Think of it that way – if it should be dynamically created/removed, it exists/moves in the gameWorld, it can be seen/affected by the user – Most probably it should be an _Entity_. The opposing side would be Managers/Helpers – structures that most often exit in game as Singletons and are responsible for the “behind the scenes” work that our game needs to work (for instance – TextureManager, InputManager, AnimationManager).
 
 ## Component
 
-In our engine we opted for Component based design, since:
+In our engine we opted for _Component_ based design, since:
 - Most of the modern GameEngines implement that structure
-- And for good reason – since it makes the code quite robust and easy to work with, where functionalities are divided into manageable chunks and one can easily control what an Entity is supposed to be doing in our world.
+- And for good reason – since it makes the code quite robust and easy to work with, where functionalities are divided into manageable chunks and one can easily control what an _Entity_ is supposed to be doing in our world.
 
 ### Examples
 
@@ -33,19 +33,19 @@ m_player->AddComponent<GameEngine::PlayerMovementComponent>();
 
 And if we want to create an animated Obstacle, we use the same snippet, but drop the *PlayerMovementComponent*.
 
-At its core – component should be responsible for singular functionality, and should be made robust enough to fit many different types of entities to perform the same function. More about components we implemented for you - later.
-
+At its core – _Component_ should be responsible for singular functionality, and should be made robust enough to fit many different types of entities to perform the same function. More about components we implemented for you - later.
+``
 ## GameEngine Life Cycle
 
-The void GameEngineMain::OnInitialised() function is called after the SFLM window is initialised and our game should be ready to go. All local initis, new manager, should probably be handled there. The void GameEngineMain::Update() is called EVERY frame and goes through the list of added entities
-to put them into Update que and Render que. This also makes sure that Entiy::Update and Component::Update functions are called.
+The `void GameEngineMain::OnInitialised()` function is called after the SFLM window is initialised and our game should be ready to go. All local initis, new manager, should probably be handled there. The void` GameEngineMain::Update()` is called EVERY frame and goes through the list of added entities
+to put them into Update que and Render que. This also makes sure that `Entity::Update` and `Component::Update` functions are called.
 
-An entity when added to the engine, will always be one frame delayed, before being ready. This is done to allow all static values and new components to be created inside the Entity constructor, and then used safely in a provided: void Entity::OnAddToWorld() / void Component::OnAddToWorld().
+An entity when added to the engine, will always be one frame delayed, before being ready. This is done to allow all static values and new components to be created inside the _Entity_ constructor, and then used safely in a provided: `void Entity::OnAddToWorld()` / `void Component::OnAddToWorld()`.
 
-Symmetrically, when the Entity is removed from game, before being fully deleted and cleared the proper OnRemoveFromWorld will be called, to allow cleanup dependant on the values that might still exist within components.
+Symmetrically, when the _Entity_ is removed from game, before being fully deleted and cleared the proper `void Entity::OnRemoveFromWorld` will be called, to allow cleanup dependent on the values that might still exist within components.
 
-Entity::Entity() -> GameEngine::AddEntity -> 1 frame delay -> Entity::OnAddToWorld
-GameEngine::RemoveEntity -> Entity::OnRemoveFromWorld -> 1 frame delay -> Entity::~Entity()
+`Entity::Entity()` -> `GameEngine::AddEntity` -> 1 frame delay -> `Entity::OnAddToWorld`
+`GameEngine::RemoveEntity` -> `Entity::OnRemoveFromWorld` -> 1 frame delay -> `Entity::~Entity()`
 
 ## Implemented systems
 
@@ -53,7 +53,7 @@ GameEngine API provides a few game systems and toys, that most of the implementa
 
 ### Basic Rendering
 
-Implemented through RenderComponent – basic rendering allows us to use sflm::draw methods to show basic shapes in our game. Every entity registered in game engine that HAS the RenderComponent will end up on Render que, be properly sorted in Z 2d space (meaning things in a background will be drawn prior to things in the foreground) and then the Render method with proper rendering target (in our case – the Window that the user sees) will be called.
+Implemented through RenderComponent – basic rendering allows us to use `sflm::draw` methods to show basic shapes in our game. Every entity registered in game engine that HAS the RenderComponent will end up on Render que, be properly sorted in Z 2d space (meaning things in a background will be drawn prior to things in the foreground) and then the Render method with proper rendering target (in our case – the Window that the user sees) will be called.
 
 ```
 void RenderComponent::Render(sf::RenderTarget* target)
@@ -70,7 +70,7 @@ void RenderComponent::Render(sf::RenderTarget* target)
 
 ### Sprite Rendering
 
-For us to be able to draw a sprite on screen, we have to be able to load and parse a *.png file as an sflm::texture. This is done in TextureManager class implemented with Singleton pattern.
+For us to be able to draw a sprite on screen, we have to be able to load and parse a *.png file as an `sflm::texture`. This is done in TextureManager class implemented with Singleton pattern.
 
 To add a new texture to load, you can simply edit static texture enums in that file, and provide the filename to an image that should be the texture:
 
@@ -167,7 +167,7 @@ entity->GetComponent< SpriteRenderComponent >().SetTileIndex(3,0)
 
 ### Animation
 
-As you can probably see from previous example, the SetTileIndex function of SpireRenderComponent
+As you can probably see from previous example, the `SetTileIndex` function of SpireRenderComponent
 can and is used for animation handling. If we switch the tiles after certain amount of time, we render
 
 the next frame of animation, making our bird move. Animation parameters and clips are defined in AnimationManager
@@ -187,9 +187,9 @@ Where SAnimationDefinition is a structure filled with: AnimationId to be used la
 
 We implemented a very basic AABB (Axis Aligned Bounding Box) collision system for you to build on. The AABB box is always aligned towards x/y axises on 2d space, which is less than ideal for complicated physics, but works well in simple examples and is very easy to implement.
 
-The box and the Entity ability to collide is implemented in CollidableComponent. 
-Every entity with that component is gathered in CollisionManager and used for further collision handling.
-CollidableComponent on it’s own does not really do anything – just defines that this is an object that we can collide WITH. In order to have our character actually stop and react to collision properly, a separate CollidablePhysicsComponent is used, and a simple code modifies the position of an Entity according to collision data:
+The box and the _Entity_ ability to collide is implemented in CollidableComponent. 
+Every entity with that _Component_ is gathered in CollisionManager and used for further collision handling.
+CollidableComponent on it’s own does not really do anything – just defines that this is an object that we can collide WITH. In order to have our character actually stop and react to collision properly, a separate CollidablePhysicsComponent is used, and a simple code modifies the position of an _Entity_ according to collision data:
 
 ```
 void CollidablePhysicsComponent::Update()
