@@ -8,7 +8,7 @@ There are multiple projects, each one inside each folder:
 
 ## Windows
 
-Each project folder will contain a UbiGame.sln file that can be opened with [Visual Studio](https://visualstudio.microsoft.com/downloads/) (Community version is free). 
+Each project folder will contain a *UbiGame.sln* file that can be opened with [Visual Studio](https://visualstudio.microsoft.com/downloads/) (Community version is free). 
 
 ## MacOS
 
