@@ -1,0 +1,21 @@
+# Build And Run 
+
+This little framework uses [SFML](https://www.sfml-dev.org/) as its foundation and it currently supports windows and macOS. 
+
+There are multiple projects, each one inside each folder:
+- [Blank Project](https://github.com/UbisoftToronto/HackersNest/tree/main/UbiGame_Blank): The most basic empty project 
+- [FlappBird Project](https://github.com/UbisoftToronto/HackersNest/tree/main/UbiGame_FlappBird): Flappy Bird lookalike example
+
+## Windows
+
+Each project folder will contain a UbiGame.sln file that can be opened with [Visual Studio](https://visualstudio.microsoft.com/downloads/) (Community version is free). 
+
+## MacOS
+
+The MacOS version is based on a Makefile. 
+
+The process is the following: 
+
+- Open a console at the project folder.
+- run ```make``` to build
+- run ```./output``` to run the game
