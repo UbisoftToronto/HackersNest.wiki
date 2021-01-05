@@ -1,5 +1,7 @@
 # GameEngine
 
+This is documentation port of [Radoslaw's original Document](https://drive.google.com/drive/folders/1Uh_tUY1ANqq8eUoqBUR9BkboEvvRuMqO)
+
 ## Basic structure
 
 On top of the low level SFLM code a basic GameEngine API and Game implementation has been provided. Participants are expected to modify a whole source base, engine included, to fit the needs that their game will create. Current version is kept basic purposefully and created in the same “hackathon” style as the challenge itself – Made in less than 30 labor hours, solving the problems that needed to be solved for our game implementation, while still keeping a proper robust structure that most of the games would need.
