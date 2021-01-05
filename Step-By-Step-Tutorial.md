@@ -1,5 +1,5 @@
 # WORK IN PROGRESS
-Documentation ported and rewritten from Radoslaw's original Step by Step.
+Partial documentation port from [Radoslaw's original Step by Step](https://docs.google.com/document/d/1bTPTlD0PllaxVQtgoKNokX5FARoK8X8t0rT3dObwR2I).
 
 ## UbiGame structure
 
