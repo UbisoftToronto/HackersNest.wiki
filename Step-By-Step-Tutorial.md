@@ -1,4 +1,5 @@
 # WORK IN PROGRESS
+Documentation ported and rewritten from Radoslaw's original Step by Step.
 
 ## UbiGame structure
 
@@ -133,7 +134,7 @@ void GameBoard::CreatePlayer()
 }
 ```
 
-[Image91]()
+[Image91.png]()
 
 ### How does it work?
 
@@ -145,8 +146,8 @@ void GameBoard::CreatePlayer()
 	m_player = new GameEngine::Entity();
 	GameEngine::GameEngineMain::GetInstance()->AddEntity(m_player);
 
-	m_player->SetPos(sf::Vector2f(10.0f, 10.0f));
-	m_player->SetSize(sf::Vector2f(10.0f, 10.0f));
+	m_player->SetPos(sf::Vector2f(50.0f, 50.0f));  // <-- Move its initial position
+	m_player->SetSize(sf::Vector2f(50.0f, 50.0f)); // <-- Make the square bigger
 
 	GameEngine::RenderComponent* render = m_player->AddComponent<GameEngine::RenderComponent>(); // <-- Capturing the new component
 
@@ -154,7 +155,7 @@ void GameBoard::CreatePlayer()
 }
 ```
 
-[image28]()
+[image28.png]()
 
 ## Input and Movement
 
@@ -222,3 +223,40 @@ void PlayerMovementComponent::Update()
     GetEntity()->SetPos(GetEntity()->GetPos() + displacement);
 }
 ```
+
+`sf::Keyboard::isKeyPressed` will return true only if we actually press that key on the keyboard. Since this function is called every frame of the game, it translates to: *If user presses the key, grab the velocity, multiply it by dT, and apply it to our entity*.
+
+Next step is to simply add the component to our Player Entity
+
+```
+#include "Game/Components/PlayerMovementComponent.h"
+
+// ...
+
+void GameBoard::CreatePlayer()
+{
+	m_player = new GameEngine::Entity();
+	GameEngine::GameEngineMain::GetInstance()->AddEntity(m_player);
+
+	m_player->SetPos(sf::Vector2f(50.0f, 50.0f));
+	m_player->SetSize(sf::Vector2f(50.0f, 50.0f));
+
+	//Render
+	GameEngine::RenderComponent* render = m_player->AddComponent<GameEngine::RenderComponent>();
+
+	render->SetFillColor(sf::Color::Red);
+
+	//Movement
+	m_player->AddComponent<Game::PlayerMovementComponent>();  // <-- Added the movement component to the player
+}
+```
+
+[image2.gif]()
+
+## Drawing Sprites
+
+If we want to have something more artistic than a plain color square, UbiGame supports sprite rendering. The [SpriteRenderComponent](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/SpriteRenderComponent.h) has the basics to start using sprites in our game.
+
+
+Note that this component extends the [RenderComponent](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.h). The main new functionality is the method `void SetTexture(eTexture::type texture)`. This method needs a `eTexture::type`. This type is defined in [TextureManager.h](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/Util/TextureManager.h).
+
