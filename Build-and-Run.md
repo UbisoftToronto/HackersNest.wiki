@@ -19,3 +19,6 @@ The process is the following:
 - Open a console at the project folder.
 - run ```make``` to build
 - run ```./output``` to run the game
+
+
+> :warning: The first time the game attempts to run several permission popups might show up. Just give permission to the SMFL libraries to be executed. 
