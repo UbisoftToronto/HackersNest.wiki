@@ -137,7 +137,88 @@ void GameBoard::CreatePlayer()
 
 ### How does it work?
 
-The [render function](https://github.com/UbisoftToronto/HackersNest/blob/3eb07853963049a1cecb840e1bc7cb48c4813a35/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.cpp#L30) is called every frame, in which it grabs the entity position and size, and draws a rectangle with **m_fillColor** (which can be set by `void SetFillColor(sf::Color fill) { m_fillColor = fill; }`) The render target provided as the function parameter is pointing to window, which in reality means - draw on the active window.
+The [render function](https://github.com/UbisoftToronto/HackersNest/blob/3eb07853963049a1cecb840e1bc7cb48c4813a35/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.cpp#L30) is called every frame, in which it grabs the entity position and size, and draws a rectangle with **m_fillColor** (which can be set by `void SetFillColor(sf::Color fill) { m_fillColor = fill; }`). The render target provided as the function parameter is pointing to window, which in reality means - draw on the active window.
 
+```
+void GameBoard::CreatePlayer()
+{
+	m_player = new GameEngine::Entity();
+	GameEngine::GameEngineMain::GetInstance()->AddEntity(m_player);
 
+	m_player->SetPos(sf::Vector2f(10.0f, 10.0f));
+	m_player->SetSize(sf::Vector2f(10.0f, 10.0f));
 
+	GameEngine::RenderComponent* render = m_player->AddComponent<GameEngine::RenderComponent>(); // <-- Capturing the new component
+
+	render->SetFillColor(sf::Color::Red); // <-- Change the fill color to Red
+}
+```
+
+[image28]()
+
+## Input and Movement
+
+This is the first game component we’ll create in this example. Let’s call it **PlayerMovementComponent**. For this we will create 2 new files called `PlayerMovementComponent.h` and `PlayerMovementComponent.cpp`.
+
+```
+#pragma once
+
+#include "GameEngine/EntitySystem/Component.h"
+
+namespace Game
+{
+    class PlayerMovementComponent : public GameEngine::Component
+    {
+    public: 
+        virtual void Update() override;        
+        virtual void OnAddToWorld() override;
+    };
+}
+```
+
+```
+#include "PlayerMovementComponent.h"
+
+using namespace Game; 
+
+void PlayerMovementComponent::Update() {}
+
+void PlayerMovementComponent::OnAddToWorld() {}
+```
+
+Once created, we can make our entity react to keyboard inputs in the component update function, and modify the game logic accordingly. Let’s expand our new component Update() function:
+
+```
+#include <SFML/Window/Keyboard.hpp>   //<-- Add the keyboard include in order to get keyboard inputs
+
+#include "GameEngine/GameEngineMain.h" //<-- Add this include to retrieve the delta time between frames
+
+using namespace Game;
+
+void PlayerMovementComponent::Update()
+{
+    Component::Update(); 
+
+    //Grabs how much time has passed since last frame
+    const float dt = GameEngine::GameEngineMain::GetTimeDelta();
+
+    //By default the displacement is 0,0
+    sf::Vector2f displacement{ 0.0f,0.0f };
+
+    //The amount of speed that we will apply when input is received
+    const float inputAmount = 100.0f;
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Left))
+    {
+        displacement.x -= inputAmount * dt;
+    }
+
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::Right))
+    {
+        displacement.x += inputAmount * dt;
+    }
+
+    //Update the entity position
+    GetEntity()->SetPos(GetEntity()->GetPos() + displacement);
+}
+```
