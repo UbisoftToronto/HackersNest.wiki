@@ -57,18 +57,87 @@ class Entity
 An Entity does not really do much:
 - It has a position/size/rotation -> therefore it exists in *Game World*.
 - It is *Updated* every frame, so every time a game logic frame ends, the entity will have it’s Update() function called.
-- Entity also has [Components](LINK TO COMPONENTS SECTION).
+- Entity also has [Components](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#first-component).
 
 So let’s start off by creating our Player entity. In GameBoard.cpp we add a new function and a new member *m_player*:
 
-//Missing code here
+```
+class GameBoard
+{
+    public:
+	GameBoard();
+	virtual ~GameBoard();
+
+	void Update();		
+	bool IsGameOver() { return false; }
+
+    private:
+	void CreatePlayer();          // <-- Added Function
+	GameEngine::Entity* m_player; // <-- Added Member
+};
+```
+
+```
+GameBoard::GameBoard()
+{
+    CreatePlayer(); // <-- Create Entity on Constructor
+}
+
+void GameBoard::CreatePlayer()
+{
+    m_player = new GameEngine::Entity();                            // <-- Create new entity
+    GameEngine::GameEngineMain::GetInstance()->AddEntity(m_player); // <-- Add the entity to the engine
+}
+```
 
 Inside that function the actual player entity is created and added to the main engine system. Without it the entity will not be updated and it will not be rendered. The engine needs to know that we created it, in order to work with it, this step ensures that.
 
 ## First component
 
-At this point, if we run the app nothing will happen. We first need to tell our engine to **draw** the player. To do that, we’re going to use a component
+At this point, if we run the app nothing will happen. We first need to tell our engine to **draw** the player. To do that, we’re going to use a [component](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Component.h).
 
 **Components** are what we equip the entity with, in order to give it functionality. A set of components ultimately controls what an entity can do.
+
+```
+class Component
+{
+public:
+	Component();		
+	virtual ~Component();
+	virtual void Update();
+
+	virtual void OnAddToWorld() {};
+	virtual void OnRemoveFromWorld() {};
+
+	//No need to call that, entity is set automatically in GameEngineMain
+	void    SetEntity(Entity* ent) { m_entity = ent; }
+	Entity* GetEntity() const { return m_entity; }
+
+private:
+	Entity* m_entity;
+};
+```
+
+In order to get our entity to be drawn on the screen we will use the [RenderComponent](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.h) and attach it to our player entity. Some basic components are ready to be used in the [GameEngine/EntitySystem/Components folder](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components). 
+
+```
+void GameBoard::CreatePlayer()
+{
+	m_player = new GameEngine::Entity();
+	GameEngine::GameEngineMain::GetInstance()->AddEntity(m_player);
+
+	m_player->SetPos(sf::Vector2f(10.0f, 10.0f));            // <-- Give the position 10,10 to the entity
+	m_player->SetSize(sf::Vector2f(10.0f, 10.0f));           // <-- Give the size 10,10 to the entity
+
+	m_player->AddComponent<GameEngine::RenderComponent>();   // <-- Add a RenderComponent to the entity
+}
+```
+
+[Image91]()
+
+### How does it work?
+
+The [render function](https://github.com/UbisoftToronto/HackersNest/blob/3eb07853963049a1cecb840e1bc7cb48c4813a35/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.cpp#L30) is called every frame, in which it grabs the entity position and size, and draws a rectangle with **m_fillColor** (which can be set by `void SetFillColor(sf::Color fill) { m_fillColor = fill; }`) The render target provided as the function parameter is pointing to window, which in reality means - draw on the active window.
+
 
 
