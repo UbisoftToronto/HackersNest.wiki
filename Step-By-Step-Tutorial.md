@@ -3,6 +3,14 @@ Partial documentation port from [Radoslaw's original Step by Step](https://docs.
 
 Windows only code examples from this step by step guide can be found [here](https://drive.google.com/drive/folders/1knQRmxINHBZdszO_fdbI47_dxVuzK9dr).
 
+# Index 
+
+- [Structure](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#ubigame-structure)
+- [First Entity](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#first-entity)
+- [First component](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#first-component)
+- [Input and movement](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#input-and-movement)
+- [Drawing Sprites](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#drawing-sprites)
+
 ## UbiGame structure
 
 The UbiGame project can be divided into:
@@ -198,6 +206,67 @@ void GameBoard::CreatePlayer()
 
 If we want to have something more artistic than a plain color square, UbiGame supports sprite rendering. The [SpriteRenderComponent](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/SpriteRenderComponent.h) has the basics to start using sprites in our game.
 
-
 Note that this component extends the [RenderComponent](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.h). The main new functionality is the method `void SetTexture(eTexture::type texture)`. This method needs a `eTexture::type`. This type is defined in [TextureManager.h](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/Util/TextureManager.h).
 
+First we will place an image in the [Resources Folder](https://github.com/UbisoftToronto/HackersNest/tree/main/UbiGame_Blank/Resources). For this example we are placing a **Player.png**.
+
+![Img118](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image118.png)
+
+Next, we will update the following code in [TextureManager.h](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/Util/TextureManager.h) in order to let the Texture Manager know where to find it. 
+
+```
+namespace eTexture
+{
+	enum type
+	{
+		None = -1,
+		Player,     //<-- Add a new entry for our new texture
+		Count,
+	};
+}	
+
+inline const char* GetPath(eTexture::type texture)
+{
+	switch (texture)
+	{
+	case eTexture::Player: return "Player.png"; //<-- The name of the image on disk
+	}
+	return "UnknownTexType";
+}
+```
+
+Once this is done, we swap the **RenderComponent** we had on the player, to the use the **SpriteRenderComponent**, and attach our new texture there:
+
+```
+#include "GameEngine/EntitySystem/Components/SpriteRenderComponent.h" //<-- Remember to include the new component we will use
+
+//...
+
+void GameBoard::CreatePlayer()
+{
+	m_player = new GameEngine::Entity();
+	GameEngine::GameEngineMain::GetInstance()->AddEntity(m_player);
+
+	m_player->SetPos(sf::Vector2f(50.0f, 50.0f));
+	m_player->SetSize(sf::Vector2f(50.0f, 50.0f));
+
+	//Render
+	GameEngine::SpriteRenderComponent* render = m_player->AddComponent<GameEngine::SpriteRenderComponent>(); //<-- Use the SpriteRenderComponent
+
+	render->SetFillColor(sf::Color::Red);
+	render->SetTexture(GameEngine::eTexture::Player);  // <-- Assign the texture to this entity
+
+	//Movement
+	m_player->AddComponent<Game::PlayerMovementComponent>();
+}
+```
+
+![Img99](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image99.gif)
+
+The red square in the background is happening because the SpriteRenderComponent is still calling it’s basic RenderComponent::Render() function which drew our square in the last example. We can just set the fill color to **transparent** (`render->SetFillColor(sf::Color::Transparent);`) in order to make the rectangle disappear. 
+
+![Img80](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image80.png)
+
+----------
+
+For more material on this refer to [Radoslaw's original Step by Step](https://docs.google.com/document/d/1bTPTlD0PllaxVQtgoKNokX5FARoK8X8t0rT3dObwR2I).
