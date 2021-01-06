@@ -12,50 +12,9 @@ The UbiGame project can be divided into:
 
 The best place to start to look for game logic would be the [GameBoard](https://github.com/UbisoftToronto/HackersNest/blob/3eb07853963049a1cecb840e1bc7cb48c4813a35/UbiGame_Blank/Source/Game/GameBoard.cpp#L8):
 
-```
-GameBoard::GameBoard()
-{
-
-}
-
-GameBoard::~GameBoard()
-{
-
-}
-
-void GameBoard::Update()
-{	
-	
-}
-```
-
 ## First Entity
 
 The UbiGame is based on an Entity system. This means that everything that is shown, manipulated or moved will be called an [Entity](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Entity.h).
-
-```
-class Entity
-{
-    public:
-	Entity();
-	virtual ~Entity();
-
-	virtual void OnAddToWorld();
-	virtual void OnRemoveFromWorld();
-
-	virtual void Update();
-
-	//Base entity params
-	sf::Vector2f GetPos()  const { return m_pos; }
-	sf::Vector2f GetSize() const { return m_size; }
-	float		 GetRot()  const { return m_rotation; }
-		
-	void		 SetPos(sf::Vector2f pos)   { m_pos = pos; }
-	void		 SetSize(sf::Vector2f size) { m_size = size; }
-	void	     SetRotation(float rotation) { m_rotation = rotation; }	
-
-        // ...
-```
 
 An Entity does not really do much:
 - It has a position/size/rotation -> therefore it exists in *Game World*.
@@ -100,26 +59,6 @@ Inside that function the actual player entity is created and added to the main e
 At this point, if we run the app nothing will happen. We first need to tell our engine to **draw** the player. To do that, we’re going to use a [component](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Component.h).
 
 **Components** are what we equip the entity with, in order to give it functionality. A set of components ultimately controls what an entity can do.
-
-```
-class Component
-{
-public:
-	Component();		
-	virtual ~Component();
-	virtual void Update();
-
-	virtual void OnAddToWorld() {};
-	virtual void OnRemoveFromWorld() {};
-
-	//No need to call that, entity is set automatically in GameEngineMain
-	void    SetEntity(Entity* ent) { m_entity = ent; }
-	Entity* GetEntity() const { return m_entity; }
-
-private:
-	Entity* m_entity;
-};
-```
 
 In order to get our entity to be drawn on the screen we will use the [RenderComponent](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components/RenderComponent.h) and attach it to our player entity. Some basic components are ready to be used in the [GameEngine/EntitySystem/Components folder](https://github.com/UbisoftToronto/HackersNest/blob/main/UbiGame_Blank/Source/GameEngine/EntitySystem/Components). 
 
