@@ -1,6 +1,8 @@
 # WORK IN PROGRESS
 Partial documentation port from [Radoslaw's original Step by Step](https://docs.google.com/document/d/1bTPTlD0PllaxVQtgoKNokX5FARoK8X8t0rT3dObwR2I).
 
+Windows only code examples from this step by step guide can be found [here](https://drive.google.com/drive/folders/1knQRmxINHBZdszO_fdbI47_dxVuzK9dr).
+
 ## UbiGame structure
 
 The UbiGame project can be divided into:
