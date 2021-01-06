@@ -75,7 +75,7 @@ void GameBoard::CreatePlayer()
 }
 ```
 
-[Image91.png]()
+![Img91](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image91.png)
 
 ### How does it work?
 
@@ -96,7 +96,7 @@ void GameBoard::CreatePlayer()
 }
 ```
 
-[image28.png]()
+![Img28](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image28.png)
 
 ## Input and Movement
 
@@ -192,7 +192,7 @@ void GameBoard::CreatePlayer()
 }
 ```
 
-[image2.gif]()
+![Img2](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image2.gif)
 
 ## Drawing Sprites
 
