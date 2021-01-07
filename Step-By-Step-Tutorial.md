@@ -10,6 +10,7 @@ Windows only code examples from this step by step guide can be found [here](http
 - [First component](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#first-component)
 - [Input and movement](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#input-and-movement)
 - [Drawing Sprites](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#drawing-sprites)
+- [Tiled Textures](https://github.com/UbisoftToronto/HackersNest/wiki/Step-By-Step-Tutorial#tiled-textures)
 
 ## UbiGame structure
 
@@ -266,6 +267,96 @@ void GameBoard::CreatePlayer()
 The red square in the background is happening because the SpriteRenderComponent is still calling it’s basic RenderComponent::Render() function which drew our square in the last example. We can just set the fill color to **transparent** (`render->SetFillColor(sf::Color::Transparent);`) in order to make the rectangle disappear. 
 
 ![Img80](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image80.png)
+
+## Tiled textures
+
+It is a good practice to try to avoid having lots of separate texture files for each entity shown on the screen, since loading and parsing it comes with an overhead. Tiled textures are usually implemented to reduce this effect, where we can have multiple images on a single texture, and only draw the section wanted within the image. This is also the used to achieve animated textures.
+
+Let’s update our **player.png** texture, to contain 3 tiles:
+
+![Img78](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image78.png)
+
+By default the *SpriteRenderComponent* tries to **fit** the texture inside the specified entity size, for our example this leads to a squished image. 
+
+![Img10](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image10.png)
+
+In order to go back to what we had before, we need to provide additional texture information. First we will add to the [TextureManager.cpp](https://github.com/UbisoftToronto/HackersNest/blob/321a4018d1a8e59ff4eaab84c980cc038281df53/UbiGame_Blank/Source/GameEngine/Util/TextureManager.cpp#L48) the tile size for our texture.
+
+```
+
+namespace TextureHelper
+{
+	sf::Vector2f GetTextureTileSize(GameEngine::eTexture::type texture)
+	{
+		switch (texture)
+		{
+		case eTexture::Player: return sf::Vector2f(50.0f, 50.0f);
+                //Add here the tile sizes
+		}
+
+		return sf::Vector2f(-1.f, -1.f);
+	}
+}
+
+```
+
+![Img112](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image112.png)
+
+Now we can define which tile we want to use in the *SpriteRenderComponent* using the method `void SpriteRenderComponent::SetTileIndex(sf::Vector2i vect)`. The input of this function is the **index** of our tile in a 2d grid. 
+
+We will update our **PlayerMovementComponent** so we can change the used tile with the press of a button. 
+
+```
+void PlayerMovementComponent::Update()
+{
+    //... previous movement code ...
+    
+    int maxFaces = 3;
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::F))
+    {
+         ++m_currentFaceIndex;  // <-- We need to add a new int m_currentFaceIndex attribute member to the class
+         if (m_currentFaceIndex>= maxFaces) m_currentFaceIndex= 0;
+         GameEngine::SpriteRenderComponent* render = GetEntity()->GetComponent<GameEngine::SpriteRenderComponent>();
+         if (render)
+         {
+             render->SetTileIndex(sf::Vector2i(m_currentFaceIndex,0));
+         }
+    }
+}
+```
+
+This code snippet will do what we intended but if we hold the *F* key we will be changing the tile every frame.
+
+![Img85](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image85.gif)
+
+In order to have a better behavior, we can update the code to perform the tile increment only on key **release**. 
+
+```
+void PlayerMovementComponent::Update()
+{
+    //... previous movement code ...
+    
+    int maxFaces = 3;
+    if (sf::Keyboard::isKeyPressed(sf::Keyboard::F))
+    {
+        m_fWasPressed = true; // <-- Add a new bool m_fwasPressed and initialize it to false;
+    }
+    else if (m_fWasPressed) // <-- Check if it was pressed ( we already know here that is not currently pressed )
+    {
+         m_fWasPressed = false; // <-- Reset our WasPressed flag
+
+         ++m_currentFaceIndex;
+         if (m_currentFaceIndex>= maxFaces) m_currentFaceIndex= 0;
+         GameEngine::SpriteRenderComponent* render = GetEntity()->GetComponent<GameEngine::SpriteRenderComponent>();
+         if (render)
+         {
+             render->SetTileIndex(sf::Vector2i(m_currentFaceIndex,0));
+         }
+    }
+}
+```
+
+![Img117](https://raw.githubusercontent.com/wiki/UbisoftToronto/HackersNest/Resources/image117.gif)
 
 ----------
 
