@@ -271,3 +271,18 @@ void ParticleComponent::Update()
 Expanding this functionality with emission velocity (to randomize the particle directions and have
 particles move on screen), further emit randomization would definitely improve detail aspect of your
 games.
+
+
+### Text Rendering
+
+We implemented a TextRenderingComponent which when added to an entity, allows you to show text on the screen. You can find the TextRenderingComponent with other helpful engine components in `GameEngine/EntitySystem/Components`.
+
+`void TextRenderComponent::SetString(std::string displayString)` Sets the text that will be displayed
+
+`void TextRenderComponent::SetFont(std::string fontFile)` In order to display a text, we need to provide a valid font. The code will search for fonts in the file system under `Resources/fonts/`. Fonts will need to be provided in ttf form and when loading a font, the extension must also be passed into the `TextRenderComponent::SetFont` function (eg. `m_textRenderComponent->SetFont("arial.ttf")`)
+
+`TextRenderComponent::SetCharacterSizePixels(int characterSize)` Sets the size of the text in pixels not points.
+
+`TextRenderComponent::SetStyle(sf::Text::Style style, bool value)` and `void TextRenderComponent::SetStyle(int styleBitField)` sets style features such as bold and italics. You can either set each style directly using the boolean definition or set the whole field using a bit field.
+
+`TextRenderComponent::SetZ(int z)` Remember that as a rendering component, we need to set the proper Z space level to get it to render properly. If your text is flickering or not showing up, it's possible that the Z level wasn't set up properly.
