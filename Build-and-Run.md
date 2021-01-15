@@ -10,7 +10,7 @@ There are multiple projects, each one inside each folder:
 
 Each project folder will contain a **UbiGame.sln** file that can be opened with [Visual Studio](https://visualstudio.microsoft.com/downloads/) (Community version is free). 
 
-> :warning: VS2019 Community is needed to run the API straight from the repo, for older versions of Visual Studio, the UbiGame project configuration must be changed. UbiGame->Properties->Configuration Properties->General->Platform Toolset change this value to the VS version that you are working with.
+> :warning: VS2019 Community or later is needed to run the API straight from the repo, for older versions of Visual Studio, the UbiGame project configuration must be changed. UbiGame->Properties->Configuration Properties->General->Platform Toolset change this value to the VS version that you are working with.
 
 ## MacOS
 
