@@ -24,3 +24,5 @@ The process is the following:
 
 
 > :warning: The first time the game attempts to run several permission popups might show up. Just give permission to the SMFL libraries to be executed. 
+
+> :warning: If you are running from Terminal, permission must be granted to Terminal to consume keyboard input when not in focus.
