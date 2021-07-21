@@ -286,3 +286,11 @@ We implemented a TextRenderingComponent which when added to an entity, allows yo
 `TextRenderComponent::SetStyle(sf::Text::Style style, bool value)` and `void TextRenderComponent::SetStyle(int styleBitField)` sets style features such as bold and italics. You can either set each style directly using the boolean definition or set the whole field using a bit field.
 
 `TextRenderComponent::SetZ(int z)` Remember that as a rendering component, we need to set the proper Z space level to get it to render properly. If your text is flickering or not showing up, it's possible that the Z level wasn't set up properly.
+
+
+### Buttons
+ButtonComponent implements clickable button behaviour and can be found in `GameEngine/EntitySystem/Components`. ButtonManager handles the mouse input and registration of buttons and can be found in `GameEngine/Util`.
+
+`ButtonComponent::SetBoundingBox(sf::Vector2f size)` takes in a Vector2f and defines the dimensions of the button. The provided implementation supports AABB (Axis Aligned Bounding Box ie. rectangle) buttons. Creating buttons with different shapes, for example circular buttons or sprite based buttons is up to you.
+
+`void ButtonComponent::OnButtonClicked()` is a virtual function that is called whenever a button is clicked. Your specific functionality for what a button does when clicked will go in here.
