@@ -12,7 +12,7 @@ At the core of our API concept lies an _ENTITY_. _Entity_ is an object that exis
 
 ### Entity Parenting
 
-Entities have the concept of parent and children which allows you to "attach" an entity to another. An entity can be set as a child of another entity by using the functions `Entity::SetParent` (for setting the parent on a child entity) or `Entity::AddChild` (for setting the child on a parent entity). Setting an entity as a child means that it will now inherit the transform (position, rotation, size) of the parent and will essentially be "attached" to the parent. You can set the offset from the parent using the `Entity::SetLocalPosOffset` and `Entity::SetLocalRotOffset` functions to change how the attachment is done. For an example of entity parenting, `GameBoard::GameBoard()` has code to create a `m_text` entity which attaches an entity with text to the player.
+Entities have the concept of parent and children which allows you to "attach" an entity to another entity. An entity can be set as a child of another entity by using the functions `Entity::SetParent` (for setting the parent on a child entity) or `Entity::AddChild` (for setting the child on a parent entity). Setting an entity as a child means that it will now inherit the transform (position, rotation, size) of the parent and will essentially be "attached" to the parent. You can set the offset from the parent using the `Entity::SetLocalPosOffset` and `Entity::SetLocalRotOffset` functions to change how the attachment is done. For an example of entity parenting, `GameBoard::GameBoard()` has code to create a `m_text` entity which attaches an entity with text to the player.
 
 ## Component
 
