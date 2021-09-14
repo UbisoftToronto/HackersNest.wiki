@@ -14,6 +14,10 @@ At the core of our API concept lies an _ENTITY_. _Entity_ is an object that exis
 
 Entities have the concept of parent and children which allows you to "attach" an entity to another entity. An entity can be set as a child of another entity by using the functions `Entity::SetParent` or `Entity::AddChild` to set the parent for an entity or add an entity as a child respectively. Setting an entity as a child means that it will now inherit the position, rotation, and size of the parent and will essentially be "attached", if the parent moves, the child will follow. You can modify the offset from the parent using the `Entity::SetLocalPosOffset` and `Entity::SetLocalRotOffset` functions to change the point and rotation the child is offset from the parent. For an example of entity parenting, `GameBoard::GameBoard()` in the FlappBird project has code to create a `m_text` entity which attaches an entity with text to the player.
 
+### Entity Tagging
+
+Entity Tagging is a system to assign a tag to entities for categorization. For example, in the FlappyBird example, all obstacle entities are assigned the "Obstacle" tag in `ObstacleEntity::ObstacleEntity` using the `Entity::SetEntityTag` function. Setting a tag on an entity allows you to query for entities that match a tag using `GameEngineMain::GetEntitiesByTag` as shown in `GameBoard::UpdateObstacles` in the FlappyBird example. Only one tag can be active for an entity at any given time and tags can be removed using `Entity::ClearEntityTag``.
+
 ## Component
 
 In our engine we opted for _Component_ based design, since:
